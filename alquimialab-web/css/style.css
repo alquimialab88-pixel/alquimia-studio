@@ -3024,7 +3024,8 @@ input[type="reset"],
   .testimonial-quote-big { font-size: 54px; right: 12px; }
 }
 /* ===== Navidad sutil (home) ===== */
-.hero-banner.is-christmas { position: relative; overflow: hidden; background: linear-gradient(180deg,#f4f2ff 0%,#e8e6f4 100%); }
+.hero-banner.is-christmas { position: relative; overflow: hidden; background: #e8e6f4; }
+.hero-banner.is-christmas .hero-banner-img { filter: none; object-position: center bottom; }
 .hero-banner.is-christmas .hero-stage { display: flex; }
 .page-v2 .hero-banner.is-christmas .hero-banner-overlay { background: transparent; }
 .page-v2 .hero-banner.is-christmas .hero-copy { max-width: 560px; }
