@@ -3026,7 +3026,9 @@ input[type="reset"],
 /* ===== Navidad sutil (home) ===== */
 .hero-banner.is-christmas { position: relative; overflow: hidden; }
 .hero-banner.is-christmas .hero-stage { display: none; }
-.hero-banner.is-christmas .hero-banner-img { object-position: center; }
+.hero-banner.is-christmas .hero-banner-img { object-position: right center; filter: none; }
+.page-v2 .hero-banner.is-christmas .hero-banner-overlay { background: transparent; }
+.page-v2 .hero-banner.is-christmas .hero-copy { max-width: 560px; }
 .snow-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
 .snowflake { position: absolute; top: -10%; color: #fff; line-height: 1; animation: snowfall linear infinite; }
 @keyframes snowfall { 0% { transform: translateY(-10vh) translateX(0); } 100% { transform: translateY(110vh) translateX(24px); } }
