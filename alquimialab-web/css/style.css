@@ -3025,11 +3025,11 @@ input[type="reset"],
 }
 /* ===== Navidad sutil (home) ===== */
 .hero-banner.is-christmas { position: relative; overflow: hidden; background: #e8e6f4; }
-.hero-banner.is-christmas .hero-banner-img { filter: none; object-position: center bottom; }
+.hero-banner.is-christmas .hero-banner-img { filter: none; object-position: center bottom; opacity: .65; }
 .hero-banner.is-christmas .hero-stage { display: flex; }
 .page-v2 .hero-banner.is-christmas .hero-banner-overlay { background: transparent; }
 .page-v2 .hero-banner.is-christmas .hero-copy { max-width: 560px; }
-.hero-christmas-img { width: 100%; max-width: 640px; height: auto; max-height: 72vh; object-fit: contain; display: block; margin: 0 auto; opacity: .85; }
+.hero-christmas-img { width: 100%; max-width: 640px; height: auto; max-height: 72vh; object-fit: contain; display: block; margin: 0 auto; opacity: 1; }
 @media (max-width: 900px) { .hero-christmas-img { max-height: none; max-width: 520px; } }
 .snow-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
 .snowflake { position: absolute; top: -10%; color: #fff; line-height: 1; animation: snowfall linear infinite; }
