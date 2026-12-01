@@ -336,10 +336,50 @@
     color: #fff;
   }
 
+  .kit-band {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 0 0 18px;
+    padding: 14px 18px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #6462ab 0%, #807dc2 100%);
+    color: #fff;
+    text-decoration: none;
+    box-shadow: 0 12px 28px rgba(100, 98, 171, .24);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .kit-band:hover, .kit-band:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(100, 98, 171, .3);
+    outline: none;
+  }
+  .kit-band-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 12.5px;
+    line-height: 1.35;
+    opacity: .95;
+  }
+  .kit-band-text strong { font-size: 14.5px; font-weight: 700; }
+  .kit-band-cta {
+    white-space: nowrap;
+    background: #fff;
+    color: #4e4c8a;
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 12px;
+  }
+
   @media (max-width: 400px) {
     body { padding: 40px 16px 48px; }
     .card-featured { padding: 16px; gap: 13px; }
     .icon-lg { width: 48px; height: 48px; }
+    .kit-band { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .kit-band-cta { align-self: stretch; text-align: center; }
   }
 </style>
 </head>
@@ -365,6 +405,14 @@
     <p data-i18n="tagline">Libros para colorear · Plantillas Notion · Música Lo-fi</p>
   </header>
 
+  <a class="kit-band" id="kitBand" href="https://alquimialab.app/kit-14-dias.html">
+    <span class="kit-band-text">
+      <strong data-i18n="kit_title">¿Primera vez aquí?</strong>
+      <span data-i18n="kit_desc">Empieza gratis con el Kit de 14 días · 5 minutos al día.</span>
+    </span>
+    <span class="kit-band-cta" data-i18n="kit_cta">Quiero el kit →</span>
+  </a>
+
   <div class="product-hero anim d1">
     <div class="gallery-wrap">
       <div class="gallery">
@@ -385,9 +433,9 @@
     </div>
     <div class="product-info">
       <h2 data-i18n="planner_hero_title">Planner 2027 · Calma y Orden</h2>
-      <p data-i18n="planner_hero_desc">Organiza tu año con calma e intención · edición impresa en Amazon</p>
-      <a class="buy-btn" href="https://www.amazon.com/dp/B0HJ8J6MHG" target="_blank" rel="noopener">
-        <span data-i18n="planner_hero_cta">Ver en Amazon</span>
+      <p data-i18n="planner_hero_desc">PDF A5 para imprimir o usar en tablet · descarga inmediata</p>
+      <a class="buy-btn" href="https://alquimialab.gumroad.com/l/bvzpd?wanted=true" target="_blank" rel="noopener">
+        <span data-i18n="planner_hero_cta">Quiero la versión digital</span>
       </a>
     </div>
   </div>
@@ -547,8 +595,8 @@
         <img src="planner-journal.png" alt="Calma y Orden Journal" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">
       </div>
       <div class="card-body">
-        <h3>Calma y Orden — Journal Híbrido de Autocuidado y Productividad</h3>
-        <p data-i18n="planner_desc">Planificador 2027 disponible en Amazon</p>
+        <h3>Calma y Orden — edición impresa</h3>
+        <p data-i18n="planner_desc">Tapa blanda en Amazon · si prefieres papel</p>
       </div>
       <span class="badge badge-live" data-i18n="badge_new">Nuevo</span>
       <svg class="arrow" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
@@ -595,10 +643,13 @@
       novel_desc: "Mi historia disponible en Amazon",
       store_title: "Tienda Digital",
       store_desc: "Descarga directa de mis productos en Gumroad",
-      planner_desc: "Planificador 2027 disponible en Amazon",
+      planner_desc: "Tapa blanda en Amazon · si prefieres papel",
       planner_hero_title: "Planner 2027 · Calma y Orden",
-      planner_hero_desc: "Organiza tu año con calma e intención · edición impresa en Amazon",
-      planner_hero_cta: "Ver en Amazon",
+      planner_hero_desc: "PDF A5 para imprimir o usar en tablet · descarga inmediata",
+      planner_hero_cta: "Quiero la versión digital",
+      kit_title: "¿Primera vez aquí?",
+      kit_desc: "Empieza gratis con el Kit de 14 días · 5 minutos al día.",
+      kit_cta: "Quiero el kit →",
       portfolio_promo_title: "¿Necesitas diseño? Este es mi portafolio",
       portfolio_promo_desc: "6 años creando marcas con calma",
       studio_title: "Alquimia Studio",
@@ -637,10 +688,13 @@
       novel_desc: "My story available on Amazon",
       store_title: "Digital Store",
       store_desc: "Direct download of my products on Gumroad",
-      planner_desc: "2027 Planner now available on Amazon",
+      planner_desc: "Paperback on Amazon · if you prefer paper",
       planner_hero_title: "2027 Planner · Calma y Orden",
-      planner_hero_desc: "Organize your year with calm and intention · print edition on Amazon",
-      planner_hero_cta: "View on Amazon",
+      planner_hero_desc: "A5 PDF to print or use on your tablet · instant download",
+      planner_hero_cta: "Get the digital version",
+      kit_title: "First time here?",
+      kit_desc: "Start free with the 14-Day Kit · 5 minutes a day.",
+      kit_cta: "Get the kit →",
       portfolio_promo_title: "Need design? This is my portfolio",
       portfolio_promo_desc: "6 years crafting calm brands",
       studio_title: "Alquimia Studio",
@@ -674,6 +728,12 @@
     document.querySelectorAll('.lang-btn').forEach(function (btn) {
       btn.classList.toggle('active', btn.getAttribute('data-lang') === l);
     });
+    var kit = document.getElementById('kitBand');
+    if (kit) {
+      kit.href = (l === 'en')
+        ? 'https://alquimialab.app/kit-14-days.html'
+        : 'https://alquimialab.app/kit-14-dias.html';
+    }
   }
 
   document.querySelectorAll('.lang-btn').forEach(function (btn) {

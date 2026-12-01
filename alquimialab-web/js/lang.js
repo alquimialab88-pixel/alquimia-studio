@@ -38,6 +38,7 @@
     "See all kits →": "Ver todos los kits →",
     "🖤 Black Friday: 50% off digital products until Nov 28": "🖤 Black Friday: 50% en digitales hasta el 28 de nov",
     "See offers →": "Ver ofertas →",
+    "May your year end in calm ✨": "Que tu cierre de año sea en calma ✨",
     "AI": "IA",
     "My rules for working with AI": "Mis reglas para trabajar con IA",
     "The calm version is smaller than you think. You don't need every area of life in one place - you need one entry point that tells you where to look, and three areas you actually check every day.": "La versión tranquila es más pequeña de lo que crees. No necesitas cada área de la vida en un lugar: necesitas un punto de entrada que te diga dónde mirar, y tres áreas que realmente revisas cada día.",

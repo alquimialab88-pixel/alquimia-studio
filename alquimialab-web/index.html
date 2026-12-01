@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=28">
+  <link rel="stylesheet" href="css/style.css?v=29">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6568715444285154" crossorigin="anonymous"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y8Z50HWV3J"></script>
 <script>
@@ -102,8 +102,10 @@
   </nav>
 
   <!-- 1 · BANNER -->
-  <section class="hero-banner">
-    <img src="banner-home-v2.webp" width="2000" height="1125" alt="Alquimia Lab Banner" class="hero-banner-img" loading="eager" fetchpriority="high" decoding="async">
+  <section class="hero-banner is-christmas">
+    <img src="banner-home-navidad.webp" width="2000" height="1125" alt="Isabel y Antonio en Navidad" class="hero-banner-img" loading="eager" fetchpriority="high" decoding="async">
+    <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+    <div class="garland" id="garland" aria-hidden="true"></div>
     <div class="hero-stars" aria-hidden="true"></div>
     <div class="hero-stars hero-stars-2" aria-hidden="true"></div>
     <div class="hero-banner-overlay">
@@ -801,11 +803,12 @@
       </div>
     </div>
     <div class="footer-bottom">
+      <p class="holiday-note anim" data-i18n="May your year end in calm ✨">May your year end in calm ✨</p>
       <p>&copy; 2026 Alquimia Lab · Made with calm &amp; coffee</p>
     </div>
   </footer>
 
-  <script src="js/lang.js?v=13" defer></script>
+  <script src="js/lang.js?v=14" defer></script>
   <script>
     /* Featured carousel auto-scroll */
     (function(){
@@ -983,6 +986,29 @@
   <script>
     (function() {
       // Kore launch notification links removed — app is now on Google Play
+    })();
+  </script>
+  <script>
+    (function(){
+      var layer = document.getElementById('snowLayer');
+      var garland = document.getElementById('garland');
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (garland) {
+        for (var i = 0; i < 18; i++) garland.appendChild(document.createElement('i'));
+      }
+      if (layer && !reduce) {
+        for (var j = 0; j < 28; j++) {
+          var s = document.createElement('span');
+          s.className = 'snowflake';
+          s.textContent = '❄';
+          s.style.left = (Math.random() * 100) + '%';
+          s.style.fontSize = (6 + Math.random() * 8) + 'px';
+          s.style.opacity = (0.25 + Math.random() * 0.5);
+          s.style.animationDelay = (Math.random() * 8) + 's';
+          s.style.animationDuration = (7 + Math.random() * 9) + 's';
+          layer.appendChild(s);
+        }
+      }
     })();
   </script>
 </body>
