@@ -3034,7 +3034,7 @@ input[type="reset"],
 .snow-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
 .snowflake { position: absolute; top: -10%; color: #fff; line-height: 1; animation: snowfall linear infinite; }
 @keyframes snowfall { 0% { transform: translateY(-10vh) translateX(0); } 100% { transform: translateY(110vh) translateX(24px); } }
-.garland { position: absolute; top: 10px; left: 0; right: 0; height: 34px; z-index: 5; pointer-events: none; display: flex; justify-content: space-around; align-items: flex-start; }
+.garland { position: absolute; top: 78px; left: 0; right: 0; height: 34px; z-index: 5; pointer-events: none; display: flex; justify-content: space-around; align-items: flex-start; }
 .garland::before { content: ""; position: absolute; top: 8px; left: 0; right: 0; height: 2px; background: rgba(100,98,171,.30); }
 .garland i { width: 9px; height: 9px; border-radius: 50%; background: #ffd27a; box-shadow: 0 0 12px #ffd27a; margin-top: 4px; animation: twinkle 2.6s ease-in-out infinite; }
 .garland i:nth-child(2n) { background: #ff9a9a; box-shadow: 0 0 12px #ff9a9a; animation-delay: .45s; }
