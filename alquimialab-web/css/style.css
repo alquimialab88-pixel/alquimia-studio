@@ -3024,11 +3024,12 @@ input[type="reset"],
   .testimonial-quote-big { font-size: 54px; right: 12px; }
 }
 /* ===== Navidad sutil (home) ===== */
-.hero-banner.is-christmas { position: relative; overflow: hidden; }
-.hero-banner.is-christmas .hero-stage { display: none; }
-.hero-banner.is-christmas .hero-banner-img { object-position: right center; filter: none; }
+.hero-banner.is-christmas { position: relative; overflow: hidden; background: linear-gradient(180deg,#f4f2ff 0%,#e8e6f4 100%); }
+.hero-banner.is-christmas .hero-stage { display: flex; }
 .page-v2 .hero-banner.is-christmas .hero-banner-overlay { background: transparent; }
 .page-v2 .hero-banner.is-christmas .hero-copy { max-width: 560px; }
+.hero-christmas-img { width: 100%; max-width: 640px; height: auto; max-height: 72vh; object-fit: contain; display: block; margin: 0 auto; }
+@media (max-width: 900px) { .hero-christmas-img { max-height: none; max-width: 520px; } }
 .snow-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
 .snowflake { position: absolute; top: -10%; color: #fff; line-height: 1; animation: snowfall linear infinite; }
 @keyframes snowfall { 0% { transform: translateY(-10vh) translateX(0); } 100% { transform: translateY(110vh) translateX(24px); } }
