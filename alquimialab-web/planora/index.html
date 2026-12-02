@@ -24,7 +24,7 @@ button{font-family:inherit;cursor:pointer}
 input,textarea,select{font-family:inherit;color:inherit}
 .mono{font-family:'JetBrains Mono',monospace}
 
-.topbar{position:sticky;top:0;z-index:50;background:rgba(46,45,82,.94);backdrop-filter:blur(10px);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.topbar{position:sticky;top:0;z-index:50;background:#2E2D52;color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .topbar h1{font-size:15.5px;font-weight:600;letter-spacing:.3px}
 .topbar h1 span{color:var(--lilac);font-weight:700}
 .topbar-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -187,7 +187,7 @@ body.cal-dragging,body.cal-dragging *{cursor:grabbing!important;-webkit-user-sel
 #panel-parr{max-width:1400px}
 .parr-layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:22px;align-items:start}
 .parr-main{min-width:0}
-.feed-wrap{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 6px 20px rgba(46,45,82,.07);max-height:calc(100vh - 104px);overflow:auto}
+.feed-wrap{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 6px 20px rgba(46,45,82,.07);max-height:calc(100vh - 104px);overflow:auto;overscroll-behavior:contain}
 .feed-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .feed-head h3{font-size:15px;color:var(--purple);margin:0}
 .feed-toggle{display:none;border:1.5px solid var(--line);background:#fff;color:var(--purple);border-radius:99px;font-size:11px;font-weight:700;padding:5px 12px}
@@ -280,6 +280,13 @@ body.cal-dragging,body.cal-dragging *{cursor:grabbing!important;-webkit-user-sel
 
 .modal-back{position:fixed;inset:0;background:rgba(26,26,46,.45);z-index:80;display:none;align-items:center;justify-content:center;padding:20px}
 .modal-back.on{display:flex}
+
+/* Calendario en ventana emergente */
+.cal-back{position:fixed;inset:0;background:rgba(26,26,46,.45);z-index:90;display:none;align-items:flex-start;justify-content:center;padding:3vh 3vw;overflow:auto}
+.cal-back.on{display:flex}
+.cal-card{background:var(--card,#fff);border-radius:20px;width:100%;max-width:1200px;padding:18px 20px 20px;box-shadow:0 30px 70px rgba(26,26,46,.35);position:relative}
+.cal-card .cal-x{position:absolute;top:12px;right:14px;border:none;background:#F1EFFA;color:#4A4780;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;line-height:1}
+.cal-card .cal-x:hover{background:#E3DFF7}
 .modal{background:#fff;border-radius:18px;padding:22px;width:100%;max-width:480px;max-height:90vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.25)}
 .modal h3{font-size:16px;color:var(--purple);margin-bottom:14px}
 .modal label{display:block;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--purple);margin:12px 0 4px}
@@ -499,7 +506,6 @@ body.compact .post-ctrl .date-in{padding:4px 6px;font-size:11px}
 
   <div class="parr-layout">
     <div class="parr-main">
-      <div id="calendarView" style="display:none"></div>
       <div id="parrilla"></div>
       <div id="parrEmpty" class="empty" style="display:none">
           <h3 data-i18n="Tu parrilla está en blanco ✨">Tu parrilla está en blanco ✨</h3>
@@ -1387,15 +1393,38 @@ let calYear, calMonth;
 const CAL_DOW=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
 const CAL_MONTHS=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 
-function toggleView(){
-  calVisible=!calVisible;
-  document.getElementById('calendarView').style.display=calVisible?'block':'none';
-  document.getElementById('parrilla').style.display=calVisible?'none':'block';
-  const empty=document.getElementById('parrEmpty');
-  if(empty && !sortedPosts().length) empty.style.display=calVisible?'none':'block';
-  document.getElementById('viewToggle').textContent=calVisible?t('📋 Ver lista'):t('🗓 Ver calendario');
-  if(calVisible) renderCalendar();
+function toggleView(){ openCalendar(); }
+
+function openCalendar(){
+  calVisible=true;
+  const back=document.getElementById('calBack');
+  if(back) back.classList.add('on');
+  document.body.style.overflow='hidden';
+  if(!calYear){ const hoy=new Date(); calYear=hoy.getFullYear(); calMonth=hoy.getMonth(); }
+  renderCalendar();
 }
+
+function closeCalendar(){
+  calVisible=false;
+  const back=document.getElementById('calBack');
+  if(back) back.classList.remove('on');
+  document.body.style.overflow='';
+}
+
+/* Cerrar con la X, con un clic fuera o con Esc */
+(function bindCalendario(){
+  function enganchar(){
+    const back=document.getElementById('calBack');
+    const x=document.getElementById('calClose');
+    if(x) x.addEventListener('click',closeCalendar);
+    if(back) back.addEventListener('click',function(e){ if(e.target===back) closeCalendar(); });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',enganchar,{once:true});
+  else enganchar();
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape' && calVisible) closeCalendar();
+  });
+})();
 function calMove(d){
   calMonth+=d;
   if(calMonth<0){calMonth=11;calYear--;}
@@ -1468,7 +1497,7 @@ function calIso(y,m,d){
 }
 function openFromCal(id){
   if(Date.now()<calNoClickUntil)return;
-  if(calVisible) toggleView();
+  if(calVisible) closeCalendar();
   const p=store.posts.find(x=>x.id===id);
   if(p){p.open=true;saveStore();}
   goTab('parr');
@@ -2355,7 +2384,15 @@ document.addEventListener('DOMContentLoaded',function initLicenseGate(){
       </div>
     </div>
   </div>
-  <div id="clientView"></div>
+   <!-- Calendario como ventana emergente -->
+  <div class="cal-back" id="calBack" role="dialog" aria-modal="true" aria-label="Calendario">
+    <div class="cal-card">
+      <button type="button" class="cal-x" id="calClose" aria-label="Cerrar calendario">✕</button>
+      <div id="calendarView"></div>
+    </div>
+  </div>
+
+ <div id="clientView"></div>
 <script>
 if('serviceWorker' in navigator){
   window.addEventListener('load',function(){

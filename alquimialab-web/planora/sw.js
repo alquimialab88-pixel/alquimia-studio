@@ -1,4 +1,4 @@
-const CACHE = 'planora-pwa-v3';
+const CACHE = 'planora-pwa-v4';
 const FILES = ['./index.html', './manifest.json', './icons/favicon.svg', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', event => {
