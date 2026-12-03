@@ -506,6 +506,7 @@ body.compact .post-ctrl .date-in{padding:4px 6px;font-size:11px}
 
   <div class="parr-layout">
     <div class="parr-main">
+      <div id="calendarView" style="display:none"></div>
       <div id="parrilla"></div>
       <div id="parrEmpty" class="empty" style="display:none">
           <h3 data-i18n="Tu parrilla está en blanco ✨">Tu parrilla está en blanco ✨</h3>
@@ -1393,38 +1394,15 @@ let calYear, calMonth;
 const CAL_DOW=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
 const CAL_MONTHS=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 
-function toggleView(){ openCalendar(); }
-
-function openCalendar(){
-  calVisible=true;
-  const back=document.getElementById('calBack');
-  if(back) back.classList.add('on');
-  document.body.style.overflow='hidden';
-  if(!calYear){ const hoy=new Date(); calYear=hoy.getFullYear(); calMonth=hoy.getMonth(); }
-  renderCalendar();
+function toggleView(){
+  calVisible=!calVisible;
+  document.getElementById('calendarView').style.display=calVisible?'block':'none';
+  document.getElementById('parrilla').style.display=calVisible?'none':'block';
+  const empty=document.getElementById('parrEmpty');
+  if(empty && !sortedPosts().length) empty.style.display=calVisible?'none':'block';
+  document.getElementById('viewToggle').textContent=calVisible?t('📋 Ver lista'):t('🗓 Ver calendario');
+  if(calVisible) renderCalendar();
 }
-
-function closeCalendar(){
-  calVisible=false;
-  const back=document.getElementById('calBack');
-  if(back) back.classList.remove('on');
-  document.body.style.overflow='';
-}
-
-/* Cerrar con la X, con un clic fuera o con Esc */
-(function bindCalendario(){
-  function enganchar(){
-    const back=document.getElementById('calBack');
-    const x=document.getElementById('calClose');
-    if(x) x.addEventListener('click',closeCalendar);
-    if(back) back.addEventListener('click',function(e){ if(e.target===back) closeCalendar(); });
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',enganchar,{once:true});
-  else enganchar();
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape' && calVisible) closeCalendar();
-  });
-})();
 function calMove(d){
   calMonth+=d;
   if(calMonth<0){calMonth=11;calYear--;}
@@ -1497,14 +1475,8 @@ function calIso(y,m,d){
 }
 function openFromCal(id){
   if(Date.now()<calNoClickUntil)return;
-  if(calVisible) closeCalendar();
-  const p=store.posts.find(x=>x.id===id);
-  if(p){p.open=true;saveStore();}
-  goTab('parr');
-  setTimeout(()=>{
-    const el=document.getElementById('post-'+id);
-    if(el){el.classList.add('open');el.scrollIntoView({behavior:'smooth',block:'center'});}
-  },80);
+  /* Se abre el editor en ventana emergente, sin salir del calendario. */
+  openPostModal(id);
 }
 
 /* ══════════ IMÁGENES DEL FEED (IndexedDB: no llenan el almacenamiento principal) ══════════ */
@@ -2384,15 +2356,7 @@ document.addEventListener('DOMContentLoaded',function initLicenseGate(){
       </div>
     </div>
   </div>
-   <!-- Calendario como ventana emergente -->
-  <div class="cal-back" id="calBack" role="dialog" aria-modal="true" aria-label="Calendario">
-    <div class="cal-card">
-      <button type="button" class="cal-x" id="calClose" aria-label="Cerrar calendario">✕</button>
-      <div id="calendarView"></div>
-    </div>
-  </div>
-
- <div id="clientView"></div>
+  <div id="clientView"></div>
 <script>
 if('serviceWorker' in navigator){
   window.addEventListener('load',function(){
