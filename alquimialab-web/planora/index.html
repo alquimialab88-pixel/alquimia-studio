@@ -280,6 +280,8 @@ body.cal-dragging,body.cal-dragging *{cursor:grabbing!important;-webkit-user-sel
 
 .modal-back{position:fixed;inset:0;background:rgba(26,26,46,.45);z-index:80;display:none;align-items:center;justify-content:center;padding:20px}
 .modal-back.on{display:flex}
+/* El diálogo de "Agregar pilar" debe quedar por encima del editor de post */
+#appModal{z-index:110}
 
 /* Calendario en ventana emergente */
 .cal-back{position:fixed;inset:0;background:rgba(26,26,46,.45);z-index:90;display:none;align-items:flex-start;justify-content:center;padding:3vh 3vw;overflow:auto}
