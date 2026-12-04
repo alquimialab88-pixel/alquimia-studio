@@ -227,6 +227,7 @@
     .paper-wrap { padding: clamp(12px, 2.3vw, 30px); border: 1px solid var(--line); border-radius: var(--radius); background: #edecf4; box-shadow: var(--shadow); }
     .paper {
       --doc-accent: #6462ab;
+      --doc-text: #27263d;
       --doc-font: Arial, sans-serif;
       --doc-body-size: 12px;
       --doc-scale: 1;
@@ -238,7 +239,7 @@
       margin: 0 auto;
       padding: clamp(28px, 5vw, 64px);
       background: #fff;
-      color: #27263d;
+      color: var(--doc-text);
       font-family: var(--doc-font);
       font-size: var(--doc-body-size);
       font-weight: var(--doc-weight);
@@ -251,29 +252,29 @@
     .paper-logo[hidden] { display: none; }
     .paper-brand-copy { min-width: 0; }
     .paper-brand-name { margin: 0; color: var(--doc-accent); font-size: calc(21px * var(--doc-scale)); font-weight: var(--doc-weight); overflow-wrap: anywhere; }
-    .paper-contact { margin-top: 6px; color: #77758b; font-size: calc(11px * var(--doc-scale)); line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+    .paper-contact { margin-top: 6px; color: color-mix(in srgb, var(--doc-text) 62%, white); font-size: calc(11px * var(--doc-scale)); line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
     .paper-title-block { max-width: 50%; text-align: right; }
     .paper-title { margin: 0; color: var(--doc-accent); font-family: inherit; font-size: var(--doc-title-size); font-weight: var(--doc-weight); line-height: 1.12; overflow-wrap: anywhere; }
-    .paper-number { margin: 8px 0 0; color: #77758b; font-size: calc(11px * var(--doc-scale)); }
-    .paper-meta { display: flex; justify-content: flex-end; gap: 18px; margin-top: 7px; color: #77758b; font-size: calc(10px * var(--doc-scale)); }
+    .paper-number { margin: 8px 0 0; color: color-mix(in srgb, var(--doc-text) 62%, white); font-size: calc(11px * var(--doc-scale)); }
+    .paper-meta { display: flex; justify-content: flex-end; gap: 18px; margin-top: 7px; color: color-mix(in srgb, var(--doc-text) 62%, white); font-size: calc(10px * var(--doc-scale)); }
     .paper-party { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 27px 0; }
-    .paper-label { display: block; margin-bottom: 7px; color: #8a879d; font-size: calc(9px * var(--doc-scale)); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-    .paper-client { color: #302f46; font-size: calc(14px * var(--doc-scale)); font-weight: var(--doc-weight); overflow-wrap: anywhere; }
-    .paper-client-meta { margin-top: 4px; color: #77758b; font-size: calc(11px * var(--doc-scale)); line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+    .paper-label { display: block; margin-bottom: 7px; color: color-mix(in srgb, var(--doc-text) 55%, white); font-size: calc(9px * var(--doc-scale)); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .paper-client { color: var(--doc-text); font-size: calc(14px * var(--doc-scale)); font-weight: var(--doc-weight); overflow-wrap: anywhere; }
+    .paper-client-meta { margin-top: 4px; color: color-mix(in srgb, var(--doc-text) 62%, white); font-size: calc(11px * var(--doc-scale)); line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
     .paper-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
     .paper-table th { padding: 10px 7px; background: color-mix(in srgb, var(--doc-accent) 9%, white); color: var(--doc-accent); font-size: calc(9px * var(--doc-scale)); letter-spacing: .06em; text-align: left; text-transform: uppercase; }
     .paper-table th:first-child { width: 49%; border-radius: 7px 0 0 7px; }
     .paper-table th:last-child { border-radius: 0 7px 7px 0; }
     .paper-table th:not(:first-child), .paper-table td:not(:first-child) { text-align: right; }
-    .paper-table td { padding: 13px 7px; border-bottom: 1px solid #efedf4; color: #49475d; font-size: calc(11px * var(--doc-scale)); overflow-wrap: anywhere; }
-    .paper-table td:first-child { color: #302f46; font-weight: var(--doc-weight); }
-    .paper-table .empty-description { color: #b4b1c2; font-style: italic; font-weight: 400; }
+    .paper-table td { padding: 13px 7px; border-bottom: 1px solid #efedf4; color: color-mix(in srgb, var(--doc-text) 88%, white); font-size: calc(11px * var(--doc-scale)); overflow-wrap: anywhere; }
+    .paper-table td:first-child { color: var(--doc-text); font-weight: var(--doc-weight); }
+    .paper-table .empty-description { color: color-mix(in srgb, var(--doc-text) 30%, white); font-style: italic; font-weight: 400; }
     .paper-summary { display: grid; width: min(260px, 100%); gap: 9px; margin: 22px 0 0 auto; }
-    .summary-line { display: flex; justify-content: space-between; gap: 14px; color: #68667d; font-size: var(--doc-body-size); }
+    .summary-line { display: flex; justify-content: space-between; gap: 14px; color: color-mix(in srgb, var(--doc-text) 72%, white); font-size: var(--doc-body-size); }
     .summary-total { margin-top: 3px; padding-top: 12px; border-top: 1px solid #dedbe9; color: var(--doc-accent); font-size: calc(16px * var(--doc-scale)); font-weight: var(--doc-weight); }
     .paper-notes { margin-top: 40px; }
-    .paper-note-content { color: #77758b; font-size: calc(11px * var(--doc-scale)); line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
-    .paper-footer { margin-top: 42px; padding-top: 13px; border-top: 1px solid #efedf4; color: #a09daf; font-size: calc(9px * var(--doc-scale)); line-height: 1.5; text-align: center; overflow-wrap: anywhere; }
+    .paper-note-content { color: color-mix(in srgb, var(--doc-text) 62%, white); font-size: calc(11px * var(--doc-scale)); line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+    .paper-footer { margin-top: 42px; padding-top: 13px; border-top: 1px solid #efedf4; color: color-mix(in srgb, var(--doc-text) 45%, white); font-size: calc(9px * var(--doc-scale)); line-height: 1.5; text-align: center; overflow-wrap: anywhere; }
     .paper-footer:empty { display: none; }
     .toast { position: fixed; z-index: 10; right: 18px; bottom: 18px; max-width: min(440px, calc(100vw - 36px)); padding: 12px 16px; border-radius: 14px; background: #353251; color: #fff; box-shadow: var(--shadow-lg); font-size: 13px; }
     .toast[hidden] { display: none; }
@@ -315,13 +316,13 @@
       .paper-meta { flex-direction: column; gap: 3px; }
     }
     @media print {
-      @page { size: A4; margin: 14mm; }
-      :root, body { min-width: 0; background: #fff; }
+      @page { size: A4; margin: 0; }
+      :root, html, body { min-width: 0; background: #fff !important; }
       .appbar, .editor, .preview-toolbar, .site-footer, .toast { display: none !important; }
       .workspace { display: block; width: 100%; margin: 0; padding: 0; }
       .preview-area { position: static; width: 100%; }
       .paper-wrap { padding: 0; border: 0; border-radius: 0; background: #fff; box-shadow: none; }
-      .paper { width: 100%; min-height: 0; padding: 0; box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .paper { width: 100%; min-height: 0; padding: 16mm 14mm; background: #fff !important; box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
       .paper-table tr, .paper-party, .paper-header, .paper-summary { break-inside: avoid; }
     }
   </style>
@@ -420,6 +421,10 @@
           <div class="field">
             <label for="brandColor" data-i18n="brandColor">Brand color</label>
             <input id="brandColor" type="color" value="#6462ab">
+        </div>
+        <div class="field">
+          <label for="textColor" data-i18n="textColor">Text color</label>
+          <input id="textColor" type="color" value="#27263d">
           </div>
           <div class="field">
             <label for="logoPosition" data-i18n="logoPosition">Logo position</label>
@@ -586,7 +591,7 @@
           documentType: "Document type", quote: "Quote", receipt: "Payment receipt", documentNumber: "Document number",
           documentTitle: "Document title", date: "Date", validUntil: "Valid until", brandPanel: "Your brand",
           brandHint: "Add your logo, choose a color and adjust its layout.", businessName: "Business or name",
-          businessPlaceholder: "Your brand name", logo: "Logo (optional)", brandColor: "Brand color",
+          businessPlaceholder: "Your brand name", logo: "Logo (optional)", brandColor: "Brand color", textColor: "Text color",
           logoPosition: "Logo position", logoBeside: "Beside the name", logoAbove: "Above the name", logoSize: "Logo size",
           typePanel: "Typography", typeHint: "Adjust the font and text hierarchy on your document.",
           fontFamily: "Font family", fontSimple: "Simple sans serif", fontEditorial: "Editorial serif",
@@ -619,7 +624,7 @@
           documentType: "Tipo de documento", quote: "Cotización", receipt: "Comprobante de cobro", documentNumber: "Número de documento",
           documentTitle: "Título del documento", date: "Fecha", validUntil: "Válida hasta", brandPanel: "Tu marca",
           brandHint: "Añade tu logo, elige un color y ajusta su composición.", businessName: "Nombre de tu negocio",
-          businessPlaceholder: "El nombre de tu marca", logo: "Logo (opcional)", brandColor: "Color de marca",
+          businessPlaceholder: "El nombre de tu marca", logo: "Logo (opcional)", brandColor: "Color de marca", textColor: "Color del texto",
           logoPosition: "Posición del logo", logoBeside: "Al lado del nombre", logoAbove: "Encima del nombre", logoSize: "Tamaño del logo",
           typePanel: "Tipografía", typeHint: "Ajusta la fuente y la jerarquía del texto de tu documento.",
           fontFamily: "Familia tipográfica", fontSimple: "Sans serif sencilla", fontEditorial: "Serif editorial",
@@ -681,6 +686,7 @@
         clientContact: "",
         currency: "USD",
         color: "#6462ab",
+        textColor: "#27263d",
         font: "sans",
         fontSize: 12,
         fontWeight: 400,
@@ -915,6 +921,7 @@
           state.font === "system" ? 'Verdana, Geneva, sans-serif' : 'Arial, Helvetica, sans-serif';
         var paper = byId("paper");
         paper.style.setProperty("--doc-accent", state.color);
+        paper.style.setProperty("--doc-text", state.textColor || "#27263d");
         paper.style.setProperty("--doc-font", font);
         paper.style.setProperty("--doc-body-size", state.fontSize + "px");
         paper.style.setProperty("--doc-scale", String(state.fontSize / 12));
@@ -960,6 +967,7 @@
         state.clientContact = byId("clientContact").value;
         state.currency = byId("currency").value;
         state.color = byId("brandColor").value;
+        state.textColor = byId("textColor").value;
         state.font = byId("fontChoice").value;
         state.fontSize = boundedNumber(byId("fontSize").value, 10, 18, defaultState.fontSize);
         state.fontWeight = Number(byId("fontWeight").value);
@@ -983,6 +991,7 @@
         byId("clientContact").value = state.clientContact;
         byId("currency").value = state.currency;
         byId("brandColor").value = state.color;
+        byId("textColor").value = state.textColor || "#27263d";
         byId("fontChoice").value = state.font;
         byId("fontSize").value = state.fontSize;
         byId("fontWeight").value = String(state.fontWeight);
@@ -1052,7 +1061,7 @@
               canvas.width = Math.max(1, Math.round(image.width * scale));
               canvas.height = Math.max(1, Math.round(image.height * scale));
               canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
-              state.logo = canvas.toDataURL("image/jpeg", .82);
+              state.logo = canvas.toDataURL("image/png");
               updatePreview();
               saveState();
             } catch (error) {

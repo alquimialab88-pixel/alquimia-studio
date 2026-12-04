@@ -1,4 +1,4 @@
-const CACHE_NAME = "aurify-v16";
+const CACHE_NAME = "aurify-v17";
 const OLD_PREFIXES = ["aurify-", "alquimia-cotiza-"];
 const APP_SHELL = [
   "./",
