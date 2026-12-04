@@ -228,8 +228,8 @@
   color: #6b6890; font-size: 12.5px; line-height: 1.5;
 }
 .v-price-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; min-height: 26px; margin-bottom: 12px; }
-.v-price { color: var(--purple); font-size: 20px; font-weight: 700; line-height: 1; }
-.v-old { color: #6b6890; font-size: 12.5px; text-decoration: line-through; }
+.v-price { color: var(--purple); font-size: 26px; font-weight: 800; line-height: 1; }
+.v-old { color: #6b6890; font-size: 14px; text-decoration: line-through; }
 .v-off { padding: 3px 7px; border-radius: 99px; background: #efedf8; color: #524f96; font-size: 10px; font-weight: 700; }
 .v-price.v-free { color: var(--purple); }
 .v-price.v-soon { padding: 4px 9px; border-radius: 99px; background: #efedf8; color: #524f96; font-size: 13px; }
@@ -362,8 +362,8 @@
   .v-body { padding: 12px 12px 13px; }
   .v-name { font-size: 13.5px; }
   .v-short { margin: 5px 0 10px; font-size: 11.5px; }
-  .v-price { font-size: 17px; }
-  .v-old { font-size: 11px; }
+  .v-price { font-size: 22px; }
+  .v-old { font-size: 12.5px; }
   .v-off { font-size: 9px; }
   .v-buy { padding: 9px 8px; font-size: 11.5px; }
   .v-quick { display: none; }
@@ -423,3 +423,9 @@
 .v-bf-countdown span { font-size: 9.5px; text-transform: uppercase; letter-spacing: .12em; opacity: .7; }
 .v-bf-guarantee { margin: 14px 0 0; font-size: 12.5px; font-weight: 700; color: #2e7d52; }
 .v-guarantee { margin: 8px 0 0; font-size: 11.5px; font-weight: 600; color: #2e7d52; }
+/* ===== Navidad en la vitrina ===== */
+.v-bf { border-color: #e8c87a; }
+.v-snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.v-snowflake { position: absolute; top: -10%; color: #fff; opacity: .55; line-height: 1; animation: vSnowfall linear infinite; }
+@keyframes vSnowfall { 0% { transform: translateY(-10vh) translateX(0); } 100% { transform: translateY(110vh) translateX(24px); } }
+@media (prefers-reduced-motion: reduce) { .v-snowflake { animation: none; display: none; } }

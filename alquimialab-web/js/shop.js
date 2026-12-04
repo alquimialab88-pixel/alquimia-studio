@@ -308,11 +308,11 @@
       products: 'productos',
       freeLabel: 'gratis',
       from: 'desde',
-      bfTag: 'Black Friday',
-      bfTitle: 'Black Friday: <b>50%</b> en estos productos digitales',
-      bfSub: 'Solo hasta el 28 de noviembre · Pago único · Sin suscripción',
-      bfNote: 'Los productos digitales de esta sección ya tienen el 50% aplicado al comprar desde aquí.',
-      bfCode: 'Plantillas Notion: usa el código <b>BLACKFRIDAY88</b> al comprar.',
+      bfTag: '🎄 Navidad',
+      bfTitle: 'Navidad: <b>30%</b> en estos productos digitales',
+      bfSub: 'Solo hasta el 15 de diciembre · Pago único · Sin suscripción',
+      bfNote: 'Los productos digitales de esta sección ya tienen el 30% aplicado al comprar desde aquí.',
+      bfCode: 'Plantillas Notion: usa el código <b>NAVIDAD30</b> al comprar.',
       bfPreview: 'Vista previa · La promo no está activa ahora, el código no aplica descuento.',
       guarantee: 'Garantía de 14 días · Pago único',
       cdD: 'Días', cdH: 'Horas', cdM: 'Min', cdS: 'Seg',
@@ -356,11 +356,11 @@
       products: 'products',
       freeLabel: 'free',
       from: 'from',
-      bfTag: 'Black Friday',
-      bfTitle: 'Black Friday: <b>50%</b> off these digital products',
-      bfSub: 'Until November 28 only · One-time payment · No subscription',
-      bfNote: 'Digital products in this section already include 50% off when you buy from here.',
-      bfCode: 'Notion templates: use the code <b>BLACKFRIDAY88</b> at checkout.',
+      bfTag: '🎄 Christmas',
+      bfTitle: 'Christmas: <b>30%</b> off these digital products',
+      bfSub: 'Until December 15 only · One-time payment · No subscription',
+      bfNote: 'Digital products in this section already include 30% off when you buy from here.',
+      bfCode: 'Notion templates: use the code <b>NAVIDAD30</b> at checkout.',
       bfPreview: 'Preview · The promo is not active right now, so the code will not apply a discount.',
       guarantee: '14-day guarantee · One-time payment',
       cdD: 'Days', cdH: 'Hours', cdM: 'Min', cdS: 'Sec',
@@ -517,8 +517,8 @@
   var T = I18N[lang];
 
   /* ===== Promo Black Friday (solo vitrina) ===== */
-  var PROMO_START = new Date(2026, 10, 12, 0, 0, 0);
-  var PROMO_END = new Date(2026, 10, 28, 23, 0, 0);
+  var PROMO_START = new Date(2026, 11, 4, 0, 0, 0);
+  var PROMO_END = new Date(2026, 11, 15, 23, 59, 0);
   var promoParam = null;
   try { promoParam = new URLSearchParams(location.search).get('promo'); } catch (e) { /* ignore */ }
   var now = new Date();
@@ -530,14 +530,18 @@
   var activeCat = 'all';
 
   function shownPrice(p) {
-    return PROMO_ON && typeof p.salePrice === 'number' ? p.salePrice : p.price;
+    return PROMO_ON && p.price ? Math.round(p.price * 0.7 * 100) / 100 : p.price;
   }
   function shownOld(p) {
-    return PROMO_ON && typeof p.salePrice === 'number' ? p.price : null;
+    return PROMO_ON && p.price ? p.price : null;
   }
   function promoLink(p) {
-    if (!PROMO_ON || typeof p.salePrice !== 'number') return null;
-    return (lang === 'en' && p.bfLinkEn) ? p.bfLinkEn : (p.bfLink || null);
+    if (!PROMO_ON || !p.price) return null;
+    var link = localized(p, 'link') || p.link || '';
+    if (/alquimialab\.gumroad\.com\/l\//.test(link)) {
+      return link.split('?')[0].replace(/\/$/, '') + '/NAVIDAD30';
+    }
+    return p.bfLink || null;
   }
 
   /* ===== Helpers ===== */
@@ -586,9 +590,12 @@
     if (p.soon) return '<span class="v-price v-soon">' + esc(T.soonPrice) + '</span>';
     if (p.free) return '<span class="v-price v-free">' + esc(T.freePrice) + '</span>';
     var price = shownPrice(p), old = shownOld(p);
-    var out = '<span class="v-price">' + fmt(price) + ' USD</span>';
+    var out = '';
     if (old && old > price) {
       out += '<s class="v-old">' + fmt(old) + '</s>';
+    }
+    out += '<span class="v-price">' + fmt(price) + ' USD</span>';
+    if (old && old > price) {
       out += '<span class="v-off">-' + Math.round((1 - price / old) * 100) + '%</span>';
     }
     var cop = copPrice(price);
@@ -728,9 +735,9 @@
       return;
     }
     if (bfSection) bfSection.hidden = false;
-    var bfOrder = ['studio', 'planora', 'aurify', 'stickly'];
+    var bfOrder = ['stickly', 'studio', 'planora', 'aurify'];
     bfGrid.innerHTML = PRODUCTS.filter(function (p) {
-      return typeof p.salePrice === 'number' && p.id !== 'stickly';
+      return p.price > 0 && bfOrder.indexOf(p.id) !== -1;
     }).sort(function (a, b) {
       return bfOrder.indexOf(a.id) - bfOrder.indexOf(b.id);
     }).map(function (p) { return cardHTML(p, true); }).join('');

@@ -15,9 +15,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=35">
-  <link rel="stylesheet" href="css/shop.css?v=5">
+  <link rel="stylesheet" href="css/shop.css?v=6">
 </head>
 <body class="v-page">
+  <div class="v-snow" id="vSnow" aria-hidden="true"></div>
 
   <div class="blob blob-1"></div>
   <div class="blob blob-2"></div>
@@ -111,6 +112,24 @@
   <div id="vToast" role="status" aria-live="polite"></div>
 
   <script>window.SHOP = { mode: 'private' };</script>
-  <script src="js/shop.js?v=7"></script>
+  <script src="js/shop.js?v=8"></script>
+  <script>
+    (function(){
+      var layer = document.getElementById('vSnow');
+      if (!layer) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      for (var i = 0; i < 24; i++) {
+        var s = document.createElement('span');
+        s.className = 'v-snowflake';
+        s.textContent = '❄';
+        s.style.left = (Math.random() * 100) + '%';
+        s.style.fontSize = (6 + Math.random() * 7) + 'px';
+        s.style.opacity = (0.25 + Math.random() * 0.45);
+        s.style.animationDelay = (Math.random() * 8) + 's';
+        s.style.animationDuration = (7 + Math.random() * 8) + 's';
+        layer.appendChild(s);
+      }
+    })();
+  </script>
 </body>
 </html>
