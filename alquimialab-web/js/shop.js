@@ -28,8 +28,8 @@
       badge: 'Nuevo',
       note: 'Windows + Android + iPhone/iPad y web · Pago único · 9 idiomas',
       link: 'https://alquimialab.gumroad.com/l/Aurify_ESP?wanted=true',
-      bfLink: 'https://alquimialab.gumroad.com/l/Aurify_ESP/BLACKFRIDAY88',
-      bfLinkEn: 'https://alquimialab.gumroad.com/l/Aurify_ENG/BLACKFRIDAY88',
+      bfLink: 'https://alquimialab.gumroad.com/l/Aurify_ESP/NAVIDAD30',
+      bfLinkEn: 'https://alquimialab.gumroad.com/l/Aurify_ENG/NAVIDAD30',
       shots: [
         'assets/aurify/shot-1.webp',
         'assets/aurify/shot-2.webp',
@@ -60,8 +60,8 @@
       badge: 'Más vendido',
       note: 'Android + Windows + iPhone/iPad y web · Pago único · Acceso inmediato',
       link: 'https://alquimialab.gumroad.com/l/Stickly_ESP?wanted=true',
-      bfLink: 'https://alquimialab.gumroad.com/l/Stickly_ESP/BLACKFRIDAY88',
-      bfLinkEn: 'https://alquimialab.gumroad.com/l/Stickly_ENG/BLACKFRIDAY88',
+      bfLink: 'https://alquimialab.gumroad.com/l/Stickly_ESP/NAVIDAD30',
+      bfLinkEn: 'https://alquimialab.gumroad.com/l/Stickly_ENG/NAVIDAD30',
       shots: [
         'assets/stickly/mockup.webp',
         'assets/stickly/shot-1.webp',
@@ -109,8 +109,8 @@
       fit: 'contain',
       badge: 'Nuevo',
       link: 'https://alquimialab.gumroad.com/l/Planora-pro?wanted=true',
-      bfLink: 'https://alquimialab.gumroad.com/l/Planora/BLACKFRIDAY88',
-      bfLinkEn: 'https://alquimialab.gumroad.com/l/Planora-pro/BLACKFRIDAY88'
+      bfLink: 'https://alquimialab.gumroad.com/l/Planora-pro/NAVIDAD30',
+      bfLinkEn: 'https://alquimialab.gumroad.com/l/Planora-pro/NAVIDAD30'
     },
     {
       id: 'studio',
@@ -127,8 +127,8 @@
       fit: 'contain',
       badge: '',
       link: 'https://alquimialab.gumroad.com/l/AlquimiaStudio?wanted=true',
-      bfLink: 'https://alquimialab.gumroad.com/l/AlquimiaStudio_Planner/BLACKFRIDAY88',
-      bfLinkEn: 'https://alquimialab.gumroad.com/l/AlquimiaStudio/BLACKFRIDAY88'
+      bfLink: 'https://alquimialab.gumroad.com/l/AlquimiaStudio/NAVIDAD30',
+      bfLinkEn: 'https://alquimialab.gumroad.com/l/AlquimiaStudio/NAVIDAD30'
     },
     {
       id: 'planner',
@@ -537,11 +537,13 @@
   }
   function promoLink(p) {
     if (!PROMO_ON || !p.price) return null;
+    var explicit = (lang === 'en' && p.bfLinkEn) ? p.bfLinkEn : p.bfLink;
+    if (explicit) return explicit;
     var link = localized(p, 'link') || p.link || '';
     if (/alquimialab\.gumroad\.com\/l\//.test(link)) {
       return link.split('?')[0].replace(/\/$/, '') + '/NAVIDAD30';
     }
-    return p.bfLink || null;
+    return null;
   }
 
   /* ===== Helpers ===== */
@@ -626,7 +628,9 @@
     if (isPaid) {
       var gum = promoLink(p) || localized(p, 'link') || p.link;
       var name = localized(p, 'name');
-      var wa = 'https://wa.me/573104108483?text=' + encodeURIComponent('Hola, quiero ' + name + ' con el 50% Black Friday');
+      var waMsg = (lang === 'en' ? 'Hi, I want ' : 'Hola, quiero ') + name +
+        (lang === 'en' ? ' with the 30% Christmas discount (NAVIDAD30)' : ' con el 30% de Navidad (NAVIDAD30)');
+      var wa = 'https://wa.me/573104108483?text=' + encodeURIComponent(waMsg);
       var labelA = (lang === 'en' ? 'Buy with Card' : 'Comprar con Tarjeta') + ' - ' + fmt(price) + ' USD';
       var labelB = (lang === 'en' ? 'Colombia: Pay with Nequi / PSE' : 'Colombia: Paga con Nequi / PSE') + ' - ' + fmtCop(cop) + ' COP';
       return '<div class="v-buy-row v-buy-row-split' + (modal ? ' v-buy-row-modal' : '') + '">' +
