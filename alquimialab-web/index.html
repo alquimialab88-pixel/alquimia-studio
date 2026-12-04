@@ -387,6 +387,10 @@
                   </button>
                 </div>
               </div>
+              <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+                <label for="WEBSITE">Website</label>
+                <input type="text" id="WEBSITE" name="WEBSITE" tabindex="-1" autocomplete="off">
+              </div>
               <input type="text" name="email_address_check" value="" class="input--hidden">
               <input type="hidden" name="locale" value="en">
             </form>
@@ -428,10 +432,20 @@
         if (kitForm && kitFormStatus) {
           kitForm.addEventListener('submit', async function (event) {
             event.preventDefault();
-            if (kitForm.dataset.submitting === 'true') return;
-
             var button = kitForm.querySelector('button[type="submit"]');
             var isSpanish = document.documentElement.getAttribute('lang') === 'es';
+            var honeypot = kitForm.querySelector('input[name="WEBSITE"]');
+            var trap = kitForm.querySelector('input[name="email_address_check"]');
+            if ((honeypot && honeypot.value.trim()) || (trap && trap.value.trim())) {
+              kitForm.reset();
+              kitFormStatus.textContent = isSpanish
+                ? '¡Listo! Revisa tu correo 💜'
+                : 'Done! Check your inbox 💜';
+              kitFormStatus.hidden = false;
+              return;
+            }
+            if (kitForm.dataset.submitting === 'true') return;
+
             kitForm.dataset.submitting = 'true';
             if (button) button.disabled = true;
             kitFormStatus.hidden = true;
