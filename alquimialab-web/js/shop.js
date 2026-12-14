@@ -310,7 +310,7 @@
       from: 'desde',
       bfTag: '🎄 Navidad',
       bfTitle: 'Navidad: <b>30%</b> en estos productos digitales',
-      bfSub: 'Solo hasta el 15 de diciembre · Pago único · Sin suscripción',
+      bfSub: 'Solo hasta el 31 de diciembre · Pago único · Sin suscripción',
       bfNote: 'Los productos digitales de esta sección ya tienen el 30% aplicado al comprar desde aquí.',
       bfCode: 'Plantillas Notion: usa el código <b>NAVIDAD30</b> al comprar.',
       bfPreview: 'Vista previa · La promo no está activa ahora, el código no aplica descuento.',
@@ -358,7 +358,7 @@
       from: 'from',
       bfTag: '🎄 Christmas',
       bfTitle: 'Christmas: <b>30%</b> off these digital products',
-      bfSub: 'Until December 15 only · One-time payment · No subscription',
+      bfSub: 'Until December 31 only · One-time payment · No subscription',
       bfNote: 'Digital products in this section already include 30% off when you buy from here.',
       bfCode: 'Notion templates: use the code <b>NAVIDAD30</b> at checkout.',
       bfPreview: 'Preview · The promo is not active right now, so the code will not apply a discount.',
@@ -509,7 +509,13 @@
   if (MODE === 'private') {
     try {
       var savedLang = localStorage.getItem('alquimia-lang');
-      if (savedLang === 'en' || savedLang === 'es') lang = savedLang;
+      if (savedLang === 'en' || savedLang === 'es') {
+        lang = savedLang;
+      } else {
+        /* Sin elección guardada: se detecta el idioma del navegador, como en el resto del sitio. */
+        var navLang = (navigator.language || navigator.userLanguage || 'es').toLowerCase();
+        if (navLang.indexOf('en') === 0) lang = 'en';
+      }
     } catch (e) { /* ignore */ }
   } else {
     lang = document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'es';
@@ -518,7 +524,7 @@
 
   /* ===== Promo Black Friday (solo vitrina) ===== */
   var PROMO_START = new Date(2026, 11, 4, 0, 0, 0);
-  var PROMO_END = new Date(2026, 11, 15, 23, 59, 0);
+  var PROMO_END = new Date(2026, 11, 31, 23, 59, 0);
   var promoParam = null;
   try { promoParam = new URLSearchParams(location.search).get('promo'); } catch (e) { /* ignore */ }
   var now = new Date();
