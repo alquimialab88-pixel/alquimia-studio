@@ -643,6 +643,7 @@
     state.pageIndex = index;
     state.loading = true;
     state.drawing = null;
+    resetPinch();
     state.undoStack.length = 0;
     state.redoStack.length = 0;
     state.dirty = false;
@@ -954,9 +955,96 @@
     setColor(rgbToHex(d[0], d[1], d[2]), true);
   }
 
+  /* ---------- zoom con dos dedos (pinch) ---------- */
+  const pinchPts = {};
+  let pinch = null;
+  let pinchLock = false;
+
+  function resetPinch() {
+    Object.keys(pinchPts).forEach(k => { delete pinchPts[k]; });
+    pinch = null;
+    pinchLock = false;
+  }
+  function cancelActiveStroke() {
+    const d = state.drawing;
+    if (!d) return;
+    state.drawing = null;
+    liveCtx.clearRect(0, 0, state.W, state.H);
+    if (d.kind === 'eraser') {
+      if (state.undoStack.length) undo();
+    } else {
+      state.undoStack.pop();
+      updateHistoryButtons();
+    }
+  }
+  function pinchIds() { return Object.keys(pinchPts); }
+  function pinchDist() {
+    const ids = pinchIds();
+    if (ids.length < 2) return 0;
+    const a = pinchPts[ids[0]], b = pinchPts[ids[1]];
+    return Math.hypot(a.x - b.x, a.y - b.y);
+  }
+  function pinchMid() {
+    const ids = pinchIds();
+    const a = pinchPts[ids[0]], b = pinchPts[ids[1]];
+    return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  }
+  function startPinch() {
+    if (state.view !== 'editor' || !state.W || state.loading || state.restoreBusy) return;
+    cancelActiveStroke();
+    pinchLock = true;
+    const dist = pinchDist();
+    if (dist < 8) { pinch = null; return; }
+    const mid = pinchMid();
+    const r = el.paper.getBoundingClientRect();
+    pinch = {
+      dist: dist,
+      zoom: state.zoom,
+      rx: (mid.x - r.left) / Math.max(1, r.width),
+      ry: (mid.y - r.top) / Math.max(1, r.height)
+    };
+  }
+  function updatePinchPreview() {
+    if (!pinch || !state.W) return;
+    const dist = pinchDist();
+    if (dist < 8) return;
+    const mid = pinchMid();
+    const z = clamp(pinch.zoom * (dist / pinch.dist), 0.5, 4);
+    if (Math.abs(z - state.zoom) < 0.001) return;
+    state.zoom = z;
+    applyZoom();
+    const r = el.paper.getBoundingClientRect();
+    const px = r.left + pinch.rx * r.width;
+    const py = r.top + pinch.ry * r.height;
+    el.stageScroll.scrollLeft += (px - mid.x);
+    el.stageScroll.scrollTop += (py - mid.y);
+  }
+  function endPinchPointer(e) {
+    if (e.pointerType !== 'touch' || !pinchPts[e.pointerId]) return false;
+    delete pinchPts[e.pointerId];
+    if (pinch) {
+      pinch = null;
+      try { el.paper.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      if (!pinchIds().length) pinchLock = false;
+      return true;
+    }
+    if (!pinchIds().length) pinchLock = false;
+    return false;
+  }
+
   function onPointerDown(e) {
     if (state.view !== 'editor' || state.loading || state.restoreBusy || !state.W) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.pointerType === 'touch') {
+      pinchPts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      if (pinchIds().length >= 2) {
+        e.preventDefault();
+        try { el.paper.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+        startPinch();
+        return;
+      }
+      if (pinchLock) { e.preventDefault(); return; }
+    }
     if (state.drawing) return;
     e.preventDefault();
     const pos = getPos(e);
@@ -989,6 +1077,11 @@
     }
   }
   function onPointerMove(e) {
+    if (e.pointerType === 'touch' && pinchPts[e.pointerId]) {
+      pinchPts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      if (pinch) { e.preventDefault(); updatePinchPreview(); return; }
+      if (pinchLock) { e.preventDefault(); return; }
+    }
     const d = state.drawing;
     if (!d) return;
     e.preventDefault();
@@ -1014,6 +1107,7 @@
     }
   }
   function onPointerUp(e) {
+    if (endPinchPointer(e)) return;
     const d = state.drawing;
     if (!d) return;
     state.drawing = null;
@@ -1225,10 +1319,17 @@
     if (!state.W || !state.currentBook) return;
     try {
       const c = composeFull();
-      const a = document.createElement('a');
       const name = (bookName(state.currentBook) || 'Colorly').replace(/[\\/:*?"<>|]+/g, ' ').trim().slice(0, 50) || 'Colorly';
-      a.download = name + ' - ' + t('pageN', { n: state.pageIndex + 1 }) + '.png';
-      a.href = c.toDataURL('image/png');
+      const filename = name + ' - ' + t('pageN', { n: state.pageIndex + 1 }) + '.png';
+      const href = c.toDataURL('image/png');
+      if (window.ColorlyAndroid && typeof window.ColorlyAndroid.savePng === 'function') {
+        window.ColorlyAndroid.savePng(filename, href);
+        toast(t('exported'));
+        return;
+      }
+      const a = document.createElement('a');
+      a.download = filename;
+      a.href = href;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -1262,6 +1363,7 @@
     } catch (e) { /* ignore */ }
     state.openToken++;
     state.drawing = null;
+    resetPinch();
     state.loading = false;
     el.pageLoading.hidden = true;
     if (state.W) liveCtx.clearRect(0, 0, state.W, state.H);
@@ -1461,6 +1563,20 @@
     el.paper.addEventListener('pointercancel', onPointerUp);
     el.paper.addEventListener('lostpointercapture', e => { if (state.drawing) onPointerUp(e); });
 
+    /* zoom con Ctrl + rueda del ratón (escritorio) */
+    el.stageScroll.addEventListener('wheel', e => {
+      if (!(e.ctrlKey || e.metaKey) || state.view !== 'editor' || !state.W) return;
+      e.preventDefault();
+      const r = el.paper.getBoundingClientRect();
+      const rx = (e.clientX - r.left) / Math.max(1, r.width);
+      const ry = (e.clientY - r.top) / Math.max(1, r.height);
+      state.zoom = clamp(state.zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12), 0.5, 4);
+      applyZoom();
+      const r2 = el.paper.getBoundingClientRect();
+      el.stageScroll.scrollLeft += (r2.left + rx * r2.width) - e.clientX;
+      el.stageScroll.scrollTop += (r2.top + ry * r2.height) - e.clientY;
+    }, { passive: false });
+
     $$('.tool-btn').forEach(btn => btn.addEventListener('click', () => setTool(btn.dataset.tool)));
     $$('.chip[data-style]').forEach(btn => btn.addEventListener('click', () => {
       state.style = btn.dataset.style;
@@ -1544,12 +1660,23 @@
         try { saveNow(); } catch (e) { /* ignore */ }
       }
     };
+    window.ColorlyFlush = flush;
     window.addEventListener('pagehide', flush);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
   }
 
+  /* ---------- botón atrás de Android ---------- */
+  window.ColorlyBack = function () {
+    if (!el.pickerModal.hidden) { closePicker(); return true; }
+    if (!el.confirmModal.hidden) { closeConfirm(false); return true; }
+    if (state.view === 'editor') { editorBack(); return true; }
+    if (state.view === 'pages') { showView('library'); renderBooks(); return true; }
+    return false;
+  };
+
   /* ---------- inicio ---------- */
   function registerSW() {
+    if (window.COLORLY_NO_SW) return;
     if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
     try {
       navigator.serviceWorker.register('sw.js').catch(() => { /* ignore */ });

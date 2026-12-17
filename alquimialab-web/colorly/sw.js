@@ -1,4 +1,4 @@
-const CACHE = 'colorly-v3';
+const CACHE = 'colorly-v4';
 const FILES = [
   './',
   './index.html',
@@ -12,8 +12,11 @@ const FILES = [
   './fonts/quicksand-latin.woff2',
   './fonts/quicksand-latin-ext.woff2',
   './icons/favicon.svg',
+  './icons/favicon.png',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  './icons/icon-maskable-192.png',
+  './icons/icon-maskable-512.png'
 ];
 
 self.addEventListener('install', event => {
