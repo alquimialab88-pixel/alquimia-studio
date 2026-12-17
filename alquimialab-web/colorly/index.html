@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6463aa">
+  <meta name="description" content="Colorly: abre tu libro para colorear en PDF, elige una página y píntala con pinceles, formas, balde de pintura y todos los colores. Funciona sin conexión.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Colorly · Alquimia Lab</title>
+  <link rel="stylesheet" href="css/colorly.css">
+</head>
+<body>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ================= BIBLIOTECA ================= -->
+  <section id="viewLibrary" class="view is-active">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Colorly">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="bmGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8a87d6"/><stop offset="1" stop-color="#5b58a4"/>
+            </linearGradient>
+          </defs>
+          <rect width="48" height="48" rx="15" fill="url(#bmGrad)"/>
+          <path d="M24 11c-7.2 0-13 5.4-13 12 0 6.6 5.8 12 13 12 1.6 0 2.8-1.2 2.8-2.7 0-.7-.3-1.3-.7-1.8-.4-.5-.7-1-.7-1.7 0-1.5 1.2-2.7 2.8-2.7h2.6c4.3 0 7.2-2.7 7.2-6.6C37 16 31.2 11 24 11z" fill="#fff"/>
+          <circle cx="17" cy="22" r="2.4" fill="#f2744b"/>
+          <circle cx="21" cy="16.6" r="2.4" fill="#f2c94c"/>
+          <circle cx="28" cy="15.8" r="2.4" fill="#6fcf97"/>
+          <circle cx="33" cy="20" r="2.4" fill="#5bb8f5"/>
+          <circle cx="23.5" cy="28.6" r="2.1" fill="#dcd9f2"/>
+        </svg>
+        <span class="brand-copy">
+          <strong>Colorly</strong>
+          <small data-i18n="tagline">Pinta donde estés</small>
+        </span>
+      </a>
+      <button type="button" class="lang-btn js-lang" aria-label="ES / EN">ES | EN</button>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <p class="eyebrow" data-i18n="heroEyebrow">Tu estudio de color</p>
+        <h1><span data-i18n="heroTitle1">Pinta tus libros</span> <em data-i18n="heroTitle2">donde estés</em></h1>
+        <p class="hero-copy" data-i18n="heroCopy">Abre tu libro para colorear en PDF, elige una página y píntala a tu gusto.</p>
+        <div class="hero-badges">
+          <span class="badge-pill">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.4l2.4 2.4 5-5.2"/></svg>
+            <span data-i18n="badgeOffline">Funciona sin conexión</span>
+          </span>
+          <span class="badge-pill">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+            <span data-i18n="badgePrivate">Tus libros se quedan en tu dispositivo</span>
+          </span>
+        </div>
+      </section>
+
+      <section class="open-panel" aria-label="Abrir libro PDF">
+        <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden>
+        <button type="button" id="dropzone" class="dropzone">
+          <span class="dz-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.4 5 8.2 4.5 4 4.5v13c4.2 0 6.4.5 8 2 1.6-1.5 3.8-2 8-2v-13c-4.2 0-6.4.5-8 2z"/><path d="M12 6.5v13"/></svg>
+          </span>
+          <span class="dz-text">
+            <strong data-i18n="openPdf">Abrir libro PDF</strong>
+            <small data-i18n="dropHint">Toca o arrastra aquí tu libro para colorear</small>
+          </span>
+        </button>
+        <div id="importProgress" class="import-progress" hidden>
+          <span class="spinner"></span>
+          <div class="import-info">
+            <strong id="importText">Preparando páginas…</strong>
+            <div class="import-track"><i id="importBar"></i></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="books-section">
+        <div class="section-head">
+          <h2 data-i18n="myBooks">Mis libros</h2>
+          <span id="bookCount" class="count-pill"></span>
+        </div>
+        <div id="booksGrid" class="books-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <span data-i18n="footerMade">© 2026 Alquimia Lab · Hecho con calma y café</span>
+      <span class="foot-sep">·</span>
+      <a href="../politica-privacidad" data-i18n="footerPrivacy">Privacidad</a>
+      <span class="foot-sep">·</span>
+      <a href="../terminos" data-i18n="footerTerms">Términos</a>
+    </footer>
+  </section>
+
+  <!-- ================= PÁGINAS ================= -->
+  <section id="viewPages" class="view">
+    <header class="topbar">
+      <button type="button" class="icon-btn" id="pagesBack" data-i18n-title="back" data-i18n-aria="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      </button>
+      <div class="topbar-title">
+        <strong id="pagesTitle"></strong>
+        <small id="pagesSub"></small>
+      </div>
+      <button type="button" class="lang-btn js-lang" aria-label="ES / EN">ES | EN</button>
+    </header>
+
+    <main class="wrap">
+      <div class="pages-head">
+        <h1 data-i18n="choosePage">Elige una página para pintar</h1>
+        <p data-i18n="choosePageHint">Toca una página para abrirla con las herramientas.</p>
+      </div>
+      <div id="pagesGrid" class="pages-grid"></div>
+    </main>
+  </section>
+
+  <!-- ================= EDITOR ================= -->
+  <section id="viewEditor" class="view">
+    <header class="editor-bar">
+      <button type="button" class="icon-btn" id="editorBack" data-i18n-title="backToPages" data-i18n-aria="backToPages">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      </button>
+      <div class="editor-title">
+        <strong id="editorBook"></strong>
+        <small id="editorPage"></small>
+      </div>
+      <div class="editor-actions">
+        <button type="button" class="icon-btn" id="undoBtn" data-i18n-title="undo" data-i18n-aria="undo" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="redoBtn" data-i18n-title="redo" data-i18n-aria="redo" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
+        </button>
+        <span id="saveState" class="save-state" aria-live="polite"></span>
+        <button type="button" class="lang-btn js-lang" aria-label="ES / EN">ES | EN</button>
+      </div>
+    </header>
+
+    <main class="editor-layout">
+      <section class="stage-wrap">
+        <div class="stage-scroll" id="stageScroll">
+          <div class="stage-inner" id="stageInner">
+            <div class="paper" id="paper">
+              <canvas id="colorCanvas"></canvas>
+              <canvas id="liveCanvas"></canvas>
+              <canvas id="lineCanvas"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="zoom-bar">
+          <button type="button" id="zoomOut" aria-label="−">−</button>
+          <span id="zoomLabel">100%</span>
+          <button type="button" id="zoomIn" aria-label="+">+</button>
+          <button type="button" id="zoomFit" data-i18n="zoomFit">Ajustar</button>
+        </div>
+        <div id="pageLoading" class="stage-loading" hidden>
+          <span class="spinner"></span>
+          <span data-i18n="loadingPage">Abriendo página…</span>
+        </div>
+      </section>
+
+      <aside class="tools-panel" id="toolsPanel" data-i18n-aria="tools">
+        <div class="tool-grid" role="group" data-i18n-aria="toolLabel">
+          <button type="button" class="tool-btn on" data-tool="brush">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.6 2.6a2 2 0 0 1 2.8 2.8L12 14.8l-2.8-2.8z"/><path d="M8.4 12.8c-2.2.2-3.6 1.8-3.6 3.8 0 1.4-.8 2.4-2.2 2.8 1 1.3 2.5 2 4.2 2 2.7 0 4.7-1.9 4.7-4.6"/></svg>
+            <span data-i18n="toolBrush">Pincel</span>
+          </button>
+          <button type="button" class="tool-btn" data-tool="line">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 17.5L17.5 6.5"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/></svg>
+            <span data-i18n="toolLine">Línea</span>
+          </button>
+          <button type="button" class="tool-btn" data-tool="shapes">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="9.5" height="9.5" rx="2"/><circle cx="15.5" cy="15.5" r="5"/></svg>
+            <span data-i18n="toolShapes">Formas</span>
+          </button>
+          <button type="button" class="tool-btn" data-tool="bucket">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.3 11.6l7.1-7.1 7.9 7.9-7.1 7.1a1.6 1.6 0 0 1-2.3 0l-5.6-5.6a1.6 1.6 0 0 1 0-2.3z"/><path d="M8 7.9l7.9 7.9"/><path d="M20 15.6s2 2.2 2 3.5a2 2 0 0 1-4 0c0-1.3 2-3.5 2-3.5z"/></svg>
+            <span data-i18n="toolBucket">Balde</span>
+          </button>
+          <button type="button" class="tool-btn" data-tool="eraser">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 19.5l-4.1-4.1a2 2 0 0 1 0-2.8l8.2-8.2a2 2 0 0 1 2.8 0l4.1 4.1a2 2 0 0 1 0 2.8l-8.2 8.2z"/><path d="M8.8 10.2l6 6"/><path d="M8.6 19.5H20"/></svg>
+            <span data-i18n="toolEraser">Borrador</span>
+          </button>
+          <button type="button" class="tool-btn" data-tool="picker">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 21.5l1-1h3.2l9-9"/><path d="M3.5 20.5v-3.2l9-9"/><path d="M15 6l3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4z"/></svg>
+            <span data-i18n="toolPicker">Gotero</span>
+          </button>
+        </div>
+
+        <div class="tpanel-section" id="styleField">
+          <h3 class="tlabel" data-i18n="styleTitle">Estilo de pincel</h3>
+          <div class="chip-row">
+            <button type="button" class="chip" data-style="pencil" data-i18n="stylePencil"></button>
+            <button type="button" class="chip" data-style="marker" data-i18n="styleMarker"></button>
+            <button type="button" class="chip on" data-style="brush" data-i18n="styleBrush"></button>
+            <button type="button" class="chip" data-style="soft" data-i18n="styleSoft"></button>
+            <button type="button" class="chip" data-style="watercolor" data-i18n="styleWatercolor"></button>
+            <button type="button" class="chip" data-style="crayon" data-i18n="styleCrayon"></button>
+            <button type="button" class="chip" data-style="calligraphy" data-i18n="styleCalligraphy"></button>
+          </div>
+        </div>
+
+        <div class="tpanel-section" id="shapeField" hidden>
+          <h3 class="tlabel" data-i18n="shapesTitle">Figura</h3>
+          <div class="shape-grid">
+            <button type="button" class="shape-btn" data-shape="rect">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/></svg>
+              <span data-i18n="shapeRect"></span>
+            </button>
+            <button type="button" class="shape-btn on" data-shape="circle">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>
+              <span data-i18n="shapeCircle"></span>
+            </button>
+            <button type="button" class="shape-btn" data-shape="ellipse">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="6"/></svg>
+              <span data-i18n="shapeEllipse"></span>
+            </button>
+            <button type="button" class="shape-btn" data-shape="triangle">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8.5 15h-17z"/></svg>
+              <span data-i18n="shapeTriangle"></span>
+            </button>
+            <button type="button" class="shape-btn" data-shape="star">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 17l-5.3 3 1.1-6L3.4 9.8l6-.8z"/></svg>
+              <span data-i18n="shapeStar"></span>
+            </button>
+            <button type="button" class="shape-btn" data-shape="heart">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 7.6 4 4 0 0 1 19 10.4C19 15.6 12 20 12 20z"/></svg>
+              <span data-i18n="shapeHeart"></span>
+            </button>
+            <button type="button" class="shape-btn" data-shape="diamond">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/></svg>
+              <span data-i18n="shapeDiamond"></span>
+            </button>
+            <button type="button" class="shape-btn" data-shape="arrow">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>
+              <span data-i18n="shapeArrow"></span>
+            </button>
+          </div>
+          <h3 class="tlabel" data-i18n="modeTitle">Modo de figura</h3>
+          <div class="seg-row">
+            <button type="button" class="seg-btn on" data-fill="0" data-i18n="modeOutline"></button>
+            <button type="button" class="seg-btn" data-fill="1" data-i18n="modeFill"></button>
+          </div>
+        </div>
+
+        <div class="tpanel-section" id="sizeField">
+          <div class="slider-head">
+            <label for="sizeRange" data-i18n="sizeTitle">Grosor</label>
+            <span class="slider-val" id="sizeVal">20</span>
+          </div>
+          <div class="size-row">
+            <input id="sizeRange" type="range" min="1" max="100" value="20">
+            <span class="size-dot-wrap"><i id="sizePreview"></i></span>
+          </div>
+        </div>
+
+        <div class="tpanel-section" id="opacityField">
+          <div class="slider-head">
+            <label for="opacityRange" data-i18n="opacityTitle">Opacidad</label>
+            <span class="slider-val" id="opacityVal">100%</span>
+          </div>
+          <input id="opacityRange" type="range" min="10" max="100" value="100">
+        </div>
+
+        <div class="tpanel-section" id="toleranceField" hidden>
+          <div class="slider-head">
+            <label for="toleranceRange" data-i18n="toleranceTitle">Tolerancia del balde</label>
+            <span class="slider-val" id="toleranceVal">25</span>
+          </div>
+          <input id="toleranceRange" type="range" min="0" max="100" value="25">
+        </div>
+
+        <div class="tpanel-section">
+          <h3 class="tlabel" data-i18n="colorTitle">Color</h3>
+          <div class="color-current">
+            <button type="button" class="color-big" id="colorChip" aria-label="Color"></button>
+            <span class="color-hex" id="colorHex">#6463AA</span>
+            <button type="button" class="btn btn-soft" id="customColorBtn" data-i18n="customColor">Elegir color</button>
+          </div>
+          <h3 class="tlabel tlabel-sub" data-i18n="paletteTitle">Paleta</h3>
+          <div class="swatch-grid" id="paletteGrid"></div>
+          <div id="recentWrap" hidden>
+            <h3 class="tlabel tlabel-sub" data-i18n="recentTitle">Recientes</h3>
+            <div class="swatch-grid swatch-recent" id="recentGrid"></div>
+          </div>
+        </div>
+
+        <div class="tpanel-section actions-section">
+          <h3 class="tlabel" data-i18n="actionsTitle">Acciones</h3>
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" id="exportBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11L12 15.5 16.5 11"/><path d="M4.5 19.5h15"/></svg>
+              <span data-i18n="exportPng">Guardar PNG</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="printBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="9" rx="2"/><path d="M7 14h10v6.5H7z"/></svg>
+              <span data-i18n="printBtn">Imprimir</span>
+            </button>
+            <button type="button" class="btn btn-ghost btn-danger" id="clearBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 12.5h9l1-12.5"/><path d="M10 11v5M14 11v5"/></svg>
+              <span data-i18n="clearBtn">Limpiar color</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- ================= MODAL: SELECTOR DE COLOR ================= -->
+  <div id="pickerModal" class="modal" hidden>
+    <div class="modal-card picker-card" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+      <h2 id="pickerTitle" data-i18n="pickerTitle">Elige tu color</h2>
+      <canvas id="svCanvas" width="280" height="170" aria-label="Saturación y brillo"></canvas>
+      <div class="hue-row">
+        <span class="mini-label" data-i18n="hueLabel">Tono</span>
+        <canvas id="hueCanvas" width="280" height="22" aria-label="Tono"></canvas>
+      </div>
+      <div class="hex-row">
+        <span class="hex-preview" id="pickerPreview"></span>
+        <label class="hex-label" for="hexInput" data-i18n="hexLabel">Hex</label>
+        <input id="hexInput" type="text" maxlength="7" spellcheck="false" autocomplete="off">
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="pickerDone" class="btn btn-primary" data-i18n="done">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CONFIRMACIÓN ================= -->
+  <div id="confirmModal" class="modal" hidden>
+    <div class="modal-card confirm-card" role="alertdialog" aria-modal="true" aria-describedby="confirmText">
+      <p id="confirmText"></p>
+      <div class="modal-actions">
+        <button type="button" id="confirmCancel" class="btn btn-ghost" data-i18n="cancel">Cancelar</button>
+        <button type="button" id="confirmOk" class="btn btn-primary" data-i18n="accept">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="printSheet" aria-hidden="true"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/pdf.min.js"></script>
+  <script src="js/sample.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
