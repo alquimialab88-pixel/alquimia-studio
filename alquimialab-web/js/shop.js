@@ -51,7 +51,7 @@
       cat: 'digital',
       short: '¿5 apps abiertas y ninguna te organiza? Abre UNA y ten tu día en calma. Sin cuenta. Sin suscripción.',
       desc: '¿Tienes 5 apps abiertas y ninguna te organiza? Stickly reúne notas, tareas, calendario, contraseñas, notas de voz y Pomodoro en una sola app. Sin cuentas, sin servidores, sin suscripción: pago único y tus datos se quedan en tu dispositivo.',
-      price: 11.99,
+      price: 5.99,
       salePrice: 5.99,
       free: false,
       soon: false,
